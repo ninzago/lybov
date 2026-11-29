@@ -1,7 +1,7 @@
 const Games = {
   init() {
     document.getElementById('gameHeartBtn').addEventListener('click', () => this.startHeartGame());
-    document.getElementById('gameQuizBtn').addEventListener('click', () => this.startQuiz());
+    document.getElementById('gameQuizBtn').addEventListener('click', () => this.showQuizStub());
   },
 
   startHeartGame() {
@@ -36,53 +36,15 @@ const Games = {
     area.appendChild(grid);
   },
 
-  startQuiz() {
+  // Заглушка для викторины
+  showQuizStub() {
     const area = document.getElementById('gameArea');
-    let currentQuestion = 0;
-    let score = 0;
-
-    const renderQuestion = () => {
-      if (currentQuestion >= CONFIG.quiz.length) {
-        area.innerHTML = `<p class="quiz-result">Твой результат: ${score} из ${CONFIG.quiz.length} 💕</p>`;
-        return;
-      }
-
-      const q = CONFIG.quiz[currentQuestion];
-      area.innerHTML = `<p class="quiz-question">${q.question}</p>`;
-      
-      const optionsContainer = document.createElement('div');
-      optionsContainer.className = 'quiz-options';
-
-      q.options.forEach((opt, index) => {
-        const btn = document.createElement('div');
-        btn.className = 'quiz-option';
-        btn.textContent = opt;
-        
-        btn.addEventListener('click', () => {
-          if (index === q.correct) {
-            btn.classList.add('correct');
-            score++;
-          } else {
-            btn.classList.add('wrong');
-            // Показываем правильный ответ
-            optionsContainer.children[q.correct].classList.add('correct');
-          }
-          
-          // Блокируем клики
-          Array.from(optionsContainer.children).forEach(c => c.style.pointerEvents = 'none');
-          
-          setTimeout(() => {
-            currentQuestion++;
-            renderQuestion();
-          }, 1000);
-        });
-        
-        optionsContainer.appendChild(btn);
-      });
-      
-      area.appendChild(optionsContainer);
-    };
-
-    renderQuestion();
-  },
+    area.innerHTML = `
+      <div style="text-align:center; padding: 40px 20px; background: rgba(255,255,255,0.5); border-radius: 20px; border: 2px dashed var(--accent-light);">
+        <div style="font-size: 3.5rem; margin-bottom: 15px; animation: float 3s ease-in-out infinite;">🚧</div>
+        <h3 style="color: var(--accent); font-size: 1.5rem; margin-bottom: 10px;">Викторина в разработке!</h3>
+        <p style="color: var(--text-soft); font-size: 1.05rem;">Я готовлю для тебя самые интересные вопросы. Скоро сможешь проверить, насколько хорошо ты меня знаешь! 💕</p>
+      </div>
+    `;
+  }
 };

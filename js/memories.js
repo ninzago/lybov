@@ -1,18 +1,20 @@
 const Memories = {
-  storageKey: 'vasilisa_memories',
+  path: 'memories',
+  cache: [],
 
   init() {
     const input = document.getElementById('memoryInput');
     const addBtn = document.getElementById('memoryAddBtn');
-    
-    this.render();
+    if (!addBtn) return;
+
+    Sync.listen(this.path, (data) => {
+      this.cache = Array.isArray(data) ? data : Object.values(data || {});
+      this.render();
+    });
 
     addBtn.addEventListener('click', () => {
       const text = input.value.trim();
-      if (text) {
-        this.add(text);
-        input.value = '';
-      }
+      if (text) { this.add(text); input.value = ''; }
     });
 
     input.addEventListener('keypress', (e) => {
@@ -20,46 +22,39 @@ const Memories = {
     });
   },
 
-  getMemories() {
-    const data = localStorage.getItem(this.storageKey);
-    return data ? JSON.parse(data) : [];
-  },
-
   add(text) {
-    const memories = this.getMemories();
-    memories.push(text);
-    localStorage.setItem(this.storageKey, JSON.stringify(memories));
-    this.render();
+    const item = { id: Date.now(), text, author: localStorage.getItem('vasybot_user') || 'Гость', time: new Date().toISOString() };
+    Sync.write(this.path, [...this.cache, item]);
   },
 
-  remove(index) {
-    const memories = this.getMemories();
-    memories.splice(index, 1);
-    localStorage.setItem(this.storageKey, JSON.stringify(memories));
-    this.render();
+  remove(id) {
+    if (!confirm('Удалить это воспоминание? (увидят все)')) return;
+    Sync.write(this.path, this.cache.filter(m => m.id !== id));
   },
 
   render() {
     const container = document.getElementById('memoryWall');
-    const memories = this.getMemories();
-    
+    if (!container) return;
     container.innerHTML = '';
-    
-    if (memories.length === 0) {
+
+    if (this.cache.length === 0) {
       container.innerHTML = '<div class="memory-empty">Пока нет воспоминаний. Добавь первое! 💕</div>';
       return;
     }
 
-    memories.forEach((text, index) => {
+    this.cache.forEach(m => {
+      const text = typeof m === 'string' ? m : m.text;
+      const id = typeof m === 'string' ? null : m.id;
+      const author = typeof m === 'string' ? '' : m.author;
       const div = document.createElement('div');
       div.className = 'memory-item';
       div.innerHTML = `
         <div class="memory-text">${text}</div>
-        <button class="memory-delete" title="Удалить">×</button>
+        ${author ? `<div style="font-size:0.75rem;color:#b06a85;margin-top:4px;">— ${author}</div>` : ''}
+        ${id ? `<button class="memory-delete" title="Удалить">×</button>` : ''}
       `;
-      
-      div.querySelector('.memory-delete').addEventListener('click', () => this.remove(index));
+      if (id) div.querySelector('.memory-delete').addEventListener('click', () => this.remove(id));
       container.appendChild(div);
     });
-  },
+  }
 };

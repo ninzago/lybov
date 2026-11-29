@@ -21,12 +21,16 @@
     <span class="music-title" id="musicTitle">Наша мелодия</span>
     <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.5">
   </div>
-  <audio id="bgMusic"></audio> <!-- ТЕГ LOOP УБРАН -->
+  <audio id="bgMusic"></audio>
 
   <div class="container">
     <header>
       <h1>Для Василисы 💕</h1>
       <p>Этот мир создан для тебя одной</p>
+      <p style="font-size:0.9rem;margin-top:8px;">
+        Ты вошёл(ла) как: <strong id="currentUser">Гость</strong>
+        <button class="btn" id="changeUserBtn" style="padding:6px 14px;font-size:0.8rem;">Сменить</button>
+      </p>
     </header>
 
     <!-- Счётчик дней -->
@@ -57,7 +61,7 @@
     <!-- Галерея -->
     <section class="card">
       <h2>📸 Наши моменты</h2>
-      <p class="hint">Нажми на фото, чтобы увеличить</p>
+      <p class="hint">Загружай фото — их увидят все! Нажми на фото, чтобы увеличить</p>
       <div class="gallery" id="gallery"></div>
     </section>
 
@@ -70,7 +74,7 @@
     <!-- Планировщик свиданий -->
     <section class="card">
       <h2>💖 Планировщик наших встреч</h2>
-      <p class="hint">Создай мероприятие, которое мы обязательно посетим!</p>
+      <p class="hint">Встречи синхронизированы — их видит каждый, кто заходит на сайт!</p>
       
       <div class="planner-form">
         <div class="form-group">
@@ -125,6 +129,7 @@
     <!-- Стена воспоминаний -->
     <section class="card">
       <h2>💬 Стена воспоминаний</h2>
+      <p class="hint">Воспоминания синхронизированы для всех 💕</p>
       <div class="memory-form">
         <input type="text" id="memoryInput" placeholder="Напиши воспоминание...">
         <button class="btn" id="memoryAddBtn">Добавить</button>
@@ -148,6 +153,29 @@
       <div class="compliment-box mt-15" id="actionBox">Нажми любую кнопку 💕</div>
     </section>
 
+    <!-- Последние обновления -->
+    <section class="card changelog-card">
+      <h2>✨ Последние обновления</h2>
+      <ul class="changelog-list">
+        <li>
+          <span class="cl-date">28.11.2026</span>
+          <span class="cl-text">Добавлена синхронизация встреч и воспоминаний. Теперь их видят все!</span>
+        </li>
+        <li>
+          <span class="cl-date">28.11.2026</span>
+          <span class="cl-text">Дата первого свидания обновлена на 28 ноября.</span>
+        </li>
+        <li>
+          <span class="cl-date">27.11.2026</span>
+          <span class="cl-text">Появилась возможность добавлять фото прямо на сайт.</span>
+        </li>
+        <li>
+          <span class="cl-date">26.11.2026</span>
+          <span class="cl-text">Добавлен выбор имени, чтобы было видно, кто оставил воспоминание.</span>
+        </li>
+      </ul>
+    </section>
+
     <footer>
       Сделано с <span class="heart">❤️</span> специально для Василисы
     </footer>
@@ -161,6 +189,8 @@
 
   <!-- Подключение скриптов (порядок важен!) -->
   <script src="js/config.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/sync.js"></script>
   <script src="js/counter.js"></script>
   <script src="js/compliments.js"></script>
   <script src="js/gallery.js"></script>

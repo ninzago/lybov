@@ -85,3 +85,19 @@ body.theme-night .share-content textarea {
   color: var(--text-main);
   border-color: rgba(255, 143, 187, 0.3);
 }
+
+/* Тёмная тема для Changelog */
+body.theme-night .changelog-card {
+  background: linear-gradient(135deg, rgba(45, 25, 50, 0.9), rgba(60, 35, 65, 0.8));
+  border-color: rgba(255, 143, 187, 0.3);
+}
+body.theme-night .changelog-list::before {
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+body.theme-night .cl-date {
+  background: rgba(255, 143, 187, 0.2);
+  color: var(--accent-light);
+}
+body.theme-night .cl-text {
+  color: var(--text-main);
+}

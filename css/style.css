@@ -591,3 +591,83 @@ footer .heart {
   padding: 10px 20px;
   margin: 0;
 }
+
+/* ========================================== */
+/* --- Changelog (Последние обновления) --- */
+/* ========================================== */
+.changelog-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 240, 245, 0.9));
+  border: 2px solid rgba(255, 107, 163, 0.3);
+}
+
+.changelog-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* Линия времени */
+.changelog-list::before {
+  content: '';
+  position: absolute;
+  left: 85px; /* Сдвинули линию правее, чтобы она была ровно по центру даты */
+  top: 15px;
+  bottom: 15px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-light), transparent);
+  z-index: 0; 
+}
+
+.changelog-list li {
+  display: flex;
+  align-items: center; /* Выравниваем дату и текст по центру по вертикали */
+  padding: 12px 0;
+  position: relative;
+  animation: slideIn 0.5s ease both;
+}
+
+.changelog-list li:nth-child(1) { animation-delay: 0.1s; }
+.changelog-list li:nth-child(2) { animation-delay: 0.2s; }
+.changelog-list li:nth-child(3) { animation-delay: 0.3s; }
+.changelog-list li:nth-child(4) { animation-delay: 0.4s; }
+
+.cl-date {
+  flex-shrink: 0;
+  width: 75px; /* Сделали дату шире */
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(255, 107, 163, 0.15);
+  padding: 6px 0; 
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  z-index: 1; /* Перекрывает линию */
+}
+
+.cl-text {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.4;
+  position: relative;
+  padding-left: 25px; /* Добавили отступ слева для сердечка */
+  margin-left: 15px; /* Расстояние от линии до сердечка */
+}
+
+/* Сердечко перед текстом */
+.cl-text::before {
+  content: '💗';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%); /* Центрируем сердечко по вертикали */
+  font-size: 0.85rem;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 600px) {
+  .changelog-list::before { left: 75px; }
+  .cl-date { width: 65px; font-size: 0.75rem; }
+  .cl-text { font-size: 0.85rem; padding-left: 20px; margin-left: 10px; }
+}

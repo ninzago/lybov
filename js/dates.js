@@ -1,27 +1,17 @@
 const DatesPlanner = {
-  storageKey: 'vasilisa_planned_dates',
+  path: 'planned_dates',
+  cache: [],
 
   init() {
     const btn = document.getElementById('addDateBtn');
-    if (!btn) {
-      console.error("Ошибка: Кнопка 'Запланировать' не найдена в HTML!");
-      return;
-    }
-    
-    // Убираем старые обработчики, чтобы не было дублей
-    btn.onclick = null; 
-    btn.addEventListener('click', (e) => {
-      e.preventDefault(); // Чтобы страница не перезагружалась
-      this.addDate();
-    });
-    
-    this.render();
-    console.log("Планировщик успешно загружен! 💕");
-  },
+    if (!btn) return;
+    btn.onclick = (e) => { e.preventDefault(); this.addDate(); };
 
-  getDates() {
-    const data = localStorage.getItem(this.storageKey);
-    return data ? JSON.parse(data) : [];
+    Sync.listen(this.path, (data) => {
+      this.cache = Array.isArray(data) ? data : Object.values(data || {});
+      this.cache.sort((a, b) => new Date(a.date) - new Date(b.date));
+      this.render();
+    });
   },
 
   addDate() {
@@ -35,69 +25,38 @@ const DatesPlanner = {
       return;
     }
 
-    const icons = {
-      'romantic': '🌹 Свидание', 'walk': '🚶‍♀️ Прогулка', 'movie': '🍿 Кино',
-      'cafe': '☕ Кафе', 'surprise': '🎁 Сюрприз', 'other': '✨ Другое'
-    };
-
-    const newDate = {
-      id: Date.now(),
-      type: type,
-      typeLabel: icons[type],
-      title: title,
-      date: date,
-      notes: notes
-    };
-
-    const dates = this.getDates();
-    dates.push(newDate);
-    dates.sort((a, b) => new Date(a.date) - new Date(b.date));
-    localStorage.setItem(this.storageKey, JSON.stringify(dates));
+    const icons = { romantic: '🌹 Свидание', walk: '🚶‍♀️ Прогулка', movie: '🍿 Кино', cafe: '☕ Кафе', surprise: '🎁 Сюрприз', other: '✨ Другое' };
+    const newDate = { id: Date.now(), type, typeLabel: icons[type], title, date, notes, createdBy: localStorage.getItem('vasybot_user') || 'Гость' };
     
-    // Очищаем форму
+    Sync.write(this.path, [...this.cache, newDate]);
+
     document.getElementById('dateTitle').value = '';
     document.getElementById('dateDateTime').value = '';
     document.getElementById('dateNotes').value = '';
-    
-    this.render();
 
-    // Формируем ссылку для перехода
-    const params = new URLSearchParams({
-      type: newDate.typeLabel,
-      title: newDate.title,
-      date: newDate.date,
-      notes: newDate.notes
-    });
-    
-    // Переходим на страницу приглашения
-    window.location.href = `invite.html?${params.toString()}`;
+    const params = new URLSearchParams({ type: newDate.typeLabel, title: newDate.title, date: newDate.date, notes: newDate.notes });
+    window.open(`invite.html?${params.toString()}`, '_blank');
   },
 
   removeDate(id) {
-    if(confirm('Удалить это мероприятие?')) {
-      let dates = this.getDates();
-      dates = dates.filter(d => d.id !== id);
-      localStorage.setItem(this.storageKey, JSON.stringify(dates));
-      this.render();
+    if (confirm('Удалить это мероприятие? (удаление увидят все)')) {
+      Sync.write(this.path, this.cache.filter(d => d.id !== id));
     }
   },
 
   render() {
     const container = document.getElementById('plannedDatesList');
     if (!container) return;
-
-    const dates = this.getDates();
     container.innerHTML = '';
 
-    if (dates.length === 0) {
-      container.innerHTML = '<div class="memory-empty">Пока ничего не запланировано. Добавь наше первое свидание! 💕</div>';
+    if (this.cache.length === 0) {
+      container.innerHTML = '<div class="memory-empty">Пока ничего не запланировано. Добавь наше первое свидание (28.11)! 💕</div>';
       return;
     }
 
-    dates.forEach(d => {
+    this.cache.forEach(d => {
       const eventDate = new Date(d.date);
       const dateString = eventDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-
       const div = document.createElement('div');
       div.className = 'planned-date-card';
       div.innerHTML = `
@@ -108,13 +67,11 @@ const DatesPlanner = {
         <div class="planned-date-title">${d.title}</div>
         <div class="planned-date-time">📅 ${dateString}</div>
         ${d.notes ? `<div class="planned-date-notes">📝 ${d.notes}</div>` : ''}
+        <div style="font-size:0.75rem;color:#b06a85;margin-top:8px;">Добавил(а): ${d.createdBy}</div>
       `;
       container.appendChild(div);
     });
   }
 };
 
-// Автоматически запускаем при загрузке страницы
-document.addEventListener('DOMContentLoaded', () => {
-  DatesPlanner.init();
-});
+document.addEventListener('DOMContentLoaded', () => DatesPlanner.init());
