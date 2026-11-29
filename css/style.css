@@ -146,6 +146,7 @@ header p {
   transition: transform 0.3s ease;
   border: 2px dashed var(--accent-light);
   overflow: hidden;
+  position: relative; /* Для позиционирования, если понадобится */
 }
 .gallery-item:hover { transform: scale(1.05) rotate(2deg); }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
@@ -607,11 +608,10 @@ footer .heart {
   position: relative;
 }
 
-/* Линия времени */
 .changelog-list::before {
   content: '';
   position: absolute;
-  left: 85px; /* Сдвинули линию правее, чтобы она была ровно по центру даты */
+  left: 85px;
   top: 15px;
   bottom: 15px;
   width: 2px;
@@ -621,7 +621,7 @@ footer .heart {
 
 .changelog-list li {
   display: flex;
-  align-items: center; /* Выравниваем дату и текст по центру по вертикали */
+  align-items: center; 
   padding: 12px 0;
   position: relative;
   animation: slideIn 0.5s ease both;
@@ -634,7 +634,7 @@ footer .heart {
 
 .cl-date {
   flex-shrink: 0;
-  width: 75px; /* Сделали дату шире */
+  width: 75px; 
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent);
@@ -643,7 +643,7 @@ footer .heart {
   border-radius: 8px;
   text-align: center;
   position: relative;
-  z-index: 1; /* Перекрывает линию */
+  z-index: 1; 
 }
 
 .cl-text {
@@ -651,21 +651,19 @@ footer .heart {
   color: var(--text-main);
   line-height: 1.4;
   position: relative;
-  padding-left: 25px; /* Добавили отступ слева для сердечка */
-  margin-left: 15px; /* Расстояние от линии до сердечка */
+  padding-left: 25px; 
+  margin-left: 15px; 
 }
 
-/* Сердечко перед текстом */
 .cl-text::before {
   content: '💗';
   position: absolute;
   left: 0;
   top: 50%;
-  transform: translateY(-50%); /* Центрируем сердечко по вертикали */
+  transform: translateY(-50%); 
   font-size: 0.85rem;
 }
 
-/* Адаптация для мобильных */
 @media (max-width: 600px) {
   .changelog-list::before { left: 75px; }
   .cl-date { width: 65px; font-size: 0.75rem; }

@@ -6,16 +6,14 @@
   <title>Для Василисы 💗</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
+  <!-- Подключение Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
-  <!-- Фон с сердечками -->
   <div class="hearts-bg" id="heartsBg"></div>
-
-  <!-- Переключатель темы -->
   <button class="theme-toggle" id="themeToggle" title="Сменить тему">🌙</button>
 
-  <!-- Плеер (плавающий) -->
   <div class="music-player" id="musicPlayer">
     <button class="music-btn" id="musicBtn">🎵</button>
     <span class="music-title" id="musicTitle">Наша мелодия</span>
@@ -33,7 +31,6 @@
       </p>
     </header>
 
-    <!-- Счётчик дней -->
     <section class="card counter-box">
       <h2 class="center">💖 Мы вместе уже</h2>
       <div class="counter-number" id="daysCounter">0</div>
@@ -41,41 +38,31 @@
       <div class="counter-sub" id="detailCounter"></div>
     </section>
 
-    <!-- Комплимент -->
     <section class="card">
       <h2>✨ Комплимент для тебя</h2>
-      <div class="compliment-box" id="complimentBox">
-        Нажми на кнопку, чтобы получить комплимент 💌
-      </div>
-      <div class="center mt-15">
-        <button class="btn" id="complimentBtn">💝 Дай комплимент</button>
-      </div>
+      <div class="compliment-box" id="complimentBox">Нажми на кнопку, чтобы получить комплимент 💌</div>
+      <div class="center mt-15"><button class="btn" id="complimentBtn">💝 Дай комплимент</button></div>
     </section>
 
-    <!-- Причины любви -->
     <section class="card">
       <h2>🌹 За что я тебя люблю</h2>
       <ul class="love-list" id="loveList"></ul>
     </section>
 
-    <!-- Галерея -->
     <section class="card">
       <h2>📸 Наши моменты</h2>
-      <p class="hint">Загружай фото — их увидят все! Нажми на фото, чтобы увеличить</p>
+      <p class="hint">Загружай фото — их увидят все!</p>
       <div class="gallery" id="gallery"></div>
     </section>
 
-    <!-- Календарь важных дат -->
     <section class="card">
       <h2>📅 Важные даты</h2>
       <ul class="dates-list" id="datesList"></ul>
     </section>
 
-    <!-- Планировщик свиданий -->
     <section class="card">
       <h2>💖 Планировщик наших встреч</h2>
-      <p class="hint">Встречи синхронизированы — их видит каждый, кто заходит на сайт!</p>
-      
+      <p class="hint">Встречи синхронизированы для всех!</p>
       <div class="planner-form">
         <div class="form-group">
           <label>Тип мероприятия</label>
@@ -83,40 +70,33 @@
             <option value="romantic">🌹 Свидание</option>
             <option value="walk">🚶‍♀️ Прогулка</option>
             <option value="movie">🍿 Кино</option>
-            <option value="cafe">☕ Кафе / Ресторан</option>
+            <option value="cafe">☕ Кафе</option>
             <option value="surprise">🎁 Сюрприз</option>
             <option value="other">✨ Другое</option>
           </select>
         </div>
-        
         <div class="form-group">
           <label>Название</label>
           <input type="text" id="dateTitle" placeholder="Например: Сходить в зоопарк">
         </div>
-        
         <div class="form-group">
           <label>Дата и время</label>
           <input type="datetime-local" id="dateDateTime">
         </div>
-        
         <div class="form-group full-width">
-          <label>Заметки (необязательно)</label>
-          <input type="text" id="dateNotes" placeholder="Что взять с собой? Что надеть?">
+          <label>Заметки</label>
+          <input type="text" id="dateNotes" placeholder="Что взять с собой?">
         </div>
-        
         <button class="btn full-width" id="addDateBtn">➕ Запланировать</button>
       </div>
-
       <div class="planned-dates-list" id="plannedDatesList"></div>
     </section>
 
-    <!-- Достижения -->
     <section class="card">
       <h2>🏆 Наши достижения</h2>
       <div class="achievements" id="achievements"></div>
     </section>
 
-    <!-- Мини-игры -->
     <section class="card">
       <h2>🎮 Мини-игры</h2>
       <div class="games">
@@ -126,10 +106,8 @@
       <div class="game-area" id="gameArea"></div>
     </section>
 
-    <!-- Стена воспоминаний -->
     <section class="card">
       <h2>💬 Стена воспоминаний</h2>
-      <p class="hint">Воспоминания синхронизированы для всех 💕</p>
       <div class="memory-form">
         <input type="text" id="memoryInput" placeholder="Напиши воспоминание...">
         <button class="btn" id="memoryAddBtn">Добавить</button>
@@ -137,14 +115,11 @@
       <div class="memory-wall" id="memoryWall"></div>
     </section>
 
-    <!-- Секретные послания -->
     <section class="card">
       <h2>🎁 Секретные послания</h2>
-      <p class="hint">Нажми на конверт, чтобы открыть</p>
       <div class="secrets" id="secrets"></div>
     </section>
 
-    <!-- Сюрпризы -->
     <section class="card center">
       <h2 class="center">💐 Сюрпризы</h2>
       <button class="btn" id="loveBtn">❤️ Сказать «Я люблю тебя»</button>
@@ -153,41 +128,24 @@
       <div class="compliment-box mt-15" id="actionBox">Нажми любую кнопку 💕</div>
     </section>
 
-    <!-- Последние обновления -->
     <section class="card changelog-card">
       <h2>✨ Последние обновления</h2>
       <ul class="changelog-list">
-        <li>
-          <span class="cl-date">28.11.2026</span>
-          <span class="cl-text">Добавлена синхронизация встреч и воспоминаний. Теперь их видят все!</span>
-        </li>
-        <li>
-          <span class="cl-date">28.11.2026</span>
-          <span class="cl-text">Дата первого свидания обновлена на 28 ноября.</span>
-        </li>
-        <li>
-          <span class="cl-date">27.11.2026</span>
-          <span class="cl-text">Появилась возможность добавлять фото прямо на сайт.</span>
-        </li>
-        <li>
-          <span class="cl-date">26.11.2026</span>
-          <span class="cl-text">Добавлен выбор имени, чтобы было видно, кто оставил воспоминание.</span>
-        </li>
+        <li><span class="cl-date">28.11.2026</span><span class="cl-text">Добавлена синхронизация встреч и воспоминаний. Теперь их видят все!</span></li>
+        <li><span class="cl-date">28.11.2026</span><span class="cl-text">Дата первого свидания обновлена на 28 ноября.</span></li>
+        <li><span class="cl-date">27.11.2026</span><span class="cl-text">Появилась возможность добавлять фото прямо на сайт.</span></li>
+        <li><span class="cl-date">26.11.2026</span><span class="cl-text">Добавлен выбор имени, чтобы было видно, кто оставил воспоминание.</span></li>
       </ul>
     </section>
 
-    <footer>
-      Сделано с <span class="heart">❤️</span> специально для Василисы
-    </footer>
+    <footer>Сделано с <span class="heart">❤️</span> специально для Василисы</footer>
   </div>
 
-  <!-- Модалка для галереи -->
   <div class="modal" id="galleryModal">
     <span class="modal-close" id="modalClose">×</span>
     <img id="modalImg" src="" alt="Фото">
   </div>
 
-  <!-- Подключение скриптов (порядок важен!) -->
   <script src="js/config.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/sync.js"></script>
