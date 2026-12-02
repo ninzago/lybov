@@ -101,3 +101,150 @@ body.theme-night .cl-date {
 body.theme-night .cl-text {
   color: var(--text-main);
 }
+/* ========================================== */
+/* --- НОВОГОДНЯЯ ТЕМА (overlay, поверх любой) --- */
+/* ========================================== */
+
+/* Снег на canvas — поверх фона, но под контентом */
+#snowCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Кнопка новогоднего режима */
+.newyear-toggle {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.newyear-toggle.active {
+  background: linear-gradient(135deg, #a5d8ff, #4dabf7);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(77, 171, 247, 0.6);
+}
+.newyear-toggle.active:hover {
+  transform: rotate(-15deg) scale(1.1);
+}
+
+/* Гирлянда в шапке (только когда включено) */
+body.newyear-mode header {
+  position: relative;
+  padding-top: 45px;
+}
+body.newyear-mode header::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 5%;
+  right: 5%;
+  height: 18px;
+  background-image:
+    radial-gradient(circle at 10px 9px, #ff6b6b 0 4px, transparent 5px),
+    radial-gradient(circle at 50px 9px, #ffd93d 0 4px, transparent 5px),
+    radial-gradient(circle at 90px 9px, #6bcb77 0 4px, transparent 5px),
+    radial-gradient(circle at 130px 9px, #4d96ff 0 4px, transparent 5px);
+  background-size: 160px 18px;
+  background-repeat: repeat-x;
+  animation: garlandTwinkle 2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes garlandTwinkle {
+  from { opacity: 0.7; filter: drop-shadow(0 0 2px rgba(255,255,255,0.5)); }
+  to   { opacity: 1;   filter: drop-shadow(0 0 6px rgba(255,255,255,0.9)); }
+}
+
+/* Лёгкий «морозный» блик на карточках */
+body.newyear-mode .card {
+  position: relative;
+  overflow: hidden;
+}
+body.newyear-mode .card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  animation: frostShine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes frostShine {
+  0%, 70%  { left: -60%; opacity: 0; }
+  80%      { opacity: 0.6; }
+  100%     { left: 120%; opacity: 0; }
+}
+
+/* Снежинки-акценты в заголовке */
+body.newyear-mode header h1::before,
+body.newyear-mode header h1::after {
+  content: '❄️';
+  font-size: 0.6em;
+  vertical-align: middle;
+  margin: 0 10px;
+  display: inline-block;
+  animation: snowSpin 4s linear infinite;
+}
+body.newyear-mode header h1::after {
+  animation-delay: 2s;
+}
+@keyframes snowSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* В тёмной теме снег ярче, гирлянда не слепит */
+body.theme-night.newyear-mode #snowCanvas {
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.8));
+}
+body.theme-night.newyear-mode header::before {
+  opacity: 0.85;
+}
+
+/* Уважаем prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  body.newyear-mode .card::after,
+  body.newyear-mode header::before,
+  body.newyear-mode header h1::before,
+  body.newyear-mode header h1::after {
+    animation: none;
+  }
+}
+/* Ёлочка в футере (только в новогоднем режиме) */
+body.newyear-mode footer::before {
+  content: '🎄';
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 1.2em;
+  animation: treeSway 3s ease-in-out infinite;
+}
+@keyframes treeSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+/* Лёгкое мерцание счётчика в новогоднем режиме */
+body.newyear-mode .counter-number {
+  animation: heartbeat 1.8s ease-in-out infinite,
+             newyearGlow 3s ease-in-out infinite;
+}
+@keyframes newyearGlow {
+  0%, 100% { text-shadow: 3px 3px 0 rgba(255,255,255,0.9); }
+  50%      { text-shadow: 3px 3px 0 rgba(255,255,255,0.9),
+                         0 0 18px rgba(165, 216, 255, 0.8),
+                         0 0 30px rgba(77, 171, 247, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.newyear-mode footer::before,
+  body.newyear-mode .counter-number {
+    animation: none;
+  }
+}

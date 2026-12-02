@@ -27,8 +27,31 @@ const DatesPlanner = {
 
     const icons = { romantic: '🌹 Свидание', walk: '🚶‍♀️ Прогулка', movie: '🍿 Кино', cafe: '☕ Кафе', surprise: '🎁 Сюрприз', other: '✨ Другое' };
     const newDate = { id: Date.now(), type, typeLabel: icons[type], title, date, notes, createdBy: localStorage.getItem('vasybot_user') || 'Гость' };
-    
+
     Sync.write(this.path, [...this.cache, newDate]);
+
+    if (typeof TELEGRAM_BOT !== 'undefined' && TELEGRAM_BOT.enabled) {
+      const dateStr = new Date(newDate.date).toLocaleDateString('ru-RU', {
+        day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+      });
+
+      const msg = `🗓 *Новая встреча!*\n\n` +
+        `Тип: ${newDate.typeLabel}\n` +
+        `Название: ${newDate.title}\n` +
+        `Дата: ${dateStr}\n` +
+        (newDate.notes ? `Заметки: ${newDate.notes}\n` : '') +
+        `Добавил(а): ${newDate.createdBy}`;
+
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT.token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_BOT.chatId,
+          text: msg,
+          parse_mode: 'Markdown'
+        })
+      }).catch(err => console.warn('Telegram notify failed:', err));
+    }
 
     document.getElementById('dateTitle').value = '';
     document.getElementById('dateDateTime').value = '';

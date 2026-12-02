@@ -6,7 +6,6 @@
   <title>Для Василисы 💗</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
-  <!-- Подключение Telegram Web App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -102,6 +101,8 @@
       <div class="games">
         <button class="btn" id="gameHeartBtn">💗 Найди сердечко</button>
         <button class="btn" id="gameQuizBtn">🧠 Викторина</button>
+        <button class="btn" id="gameSnowBtn">❄️ Поймай снежинку</button>
+        <button class="btn" id="gameMatchBtn">🎄 Собери ёлочку</button>
       </div>
       <div class="game-area" id="gameArea"></div>
     </section>
@@ -131,6 +132,12 @@
     <section class="card changelog-card">
       <h2>✨ Последние обновления</h2>
       <ul class="changelog-list">
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Планировщик встреч теперь отправляет уведомления в Telegram-бота 🗓.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Викторина заполнена ответами: любимый цвет, фильм, первое свидание и другие 🧠.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлены две новогодние игры: «Поймай снежинку» и «Собери ёлочку» 🎄.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлен Telegram-бот на Cloudflare Workers с командами /start, /app, /love, /dates, /quiz, /games, /help 🤖.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлена новогодняя тема ❄️ — снег, гирлянда и морозный блик. Включается кнопкой и накладывается поверх любой темы, не перегружая дизайн.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">В новогоднем режиме появилась ёлочка в футере 🎄 и лёгкое мерцание счётчика дней ✨ — специально минимализм, чтобы не переборщить.</span></li>
         <li><span class="cl-date">28.11.2026</span><span class="cl-text">Добавлена синхронизация встреч и воспоминаний. Теперь их видят все!</span></li>
         <li><span class="cl-date">28.11.2026</span><span class="cl-text">Дата первого свидания обновлена на 28 ноября.</span></li>
         <li><span class="cl-date">27.11.2026</span><span class="cl-text">Появилась возможность добавлять фото прямо на сайт.</span></li>
@@ -160,6 +167,7 @@
   <script src="js/memories.js"></script>
   <script src="js/secrets.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/newyear.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
