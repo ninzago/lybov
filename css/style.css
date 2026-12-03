@@ -669,3 +669,7 @@ footer .heart {
   .cl-date { width: 65px; font-size: 0.75rem; }
   .cl-text { font-size: 0.85rem; padding-left: 20px; margin-left: 10px; }
 }
+/* Скрытые патчи в списке обновлений */
+.hidden-patch {
+  display: none;
+}

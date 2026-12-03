@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- ЖЕСТКОЕ ОТКЛЮЧЕНИЕ КЭША -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
   <title>Для Василисы 💗</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
@@ -131,18 +137,28 @@
 
     <section class="card changelog-card">
       <h2>✨ Последние обновления</h2>
-      <ul class="changelog-list">
-        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Планировщик встреч теперь отправляет уведомления в Telegram-бота 🗓.</span></li>
-        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Викторина заполнена ответами: любимый цвет, фильм, первое свидание и другие 🧠.</span></li>
-        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлены две новогодние игры: «Поймай снежинку» и «Собери ёлочку» 🎄.</span></li>
-        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлен Telegram-бот на Cloudflare Workers с командами /start, /app, /love, /dates, /quiz, /games, /help 🤖.</span></li>
-        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлена новогодняя тема ❄️ — снег, гирлянда и морозный блик. Включается кнопкой и накладывается поверх любой темы, не перегружая дизайн.</span></li>
-        <li><span class="cl-date">03.12.2026</span><span class="cl-text">В новогоднем режиме появилась ёлочка в футере 🎄 и лёгкое мерцание счётчика дней ✨ — специально минимализм, чтобы не переборщить.</span></li>
-        <li><span class="cl-date">28.11.2026</span><span class="cl-text">Добавлена синхронизация встреч и воспоминаний. Теперь их видят все!</span></li>
-        <li><span class="cl-date">28.11.2026</span><span class="cl-text">Дата первого свидания обновлена на 28 ноября.</span></li>
-        <li><span class="cl-date">27.11.2026</span><span class="cl-text">Появилась возможность добавлять фото прямо на сайт.</span></li>
-        <li><span class="cl-date">26.11.2026</span><span class="cl-text">Добавлен выбор имени, чтобы было видно, кто оставил воспоминание.</span></li>
+      <ul class="changelog-list" id="changelogList">
+        <!-- Новые патчи (видны всегда) -->
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Команда /dates теперь берёт запланированные встречи прямо с сайта (из Firebase) 🗓.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">В бота добавлены команды /updates (что нового) и /idea (идея для свидания) 💡.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Список фраз для /love расширен до 20 штук, добавлены цитаты о любви 📖.</span></li>
+        <li><span class="cl-date">03.12.2026</span><span class="cl-text">Настроен Telegram-бот: теперь он присылает уведомления о новых обновлениях сайта 🤖.</span></li>
+        
+        <!-- Старые патчи (скрыты по умолчанию) -->
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">03.12.2026</span><span class="cl-text">Патчи на сайте теперь сворачиваются: видны только 5 последних, остальные скрыты под кнопкой 📜.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">03.12.2026</span><span class="cl-text">Планировщик встреч теперь отправляет уведомления в Telegram-бота 🗓.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">03.12.2026</span><span class="cl-text">Викторина заполнена ответами: любимый цвет, фильм, первое свидание и другие 🧠.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлены две новогодние игры: «Поймай снежинку» и «Собери ёлочку» 🎄.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">03.12.2026</span><span class="cl-text">Добавлена новогодняя тема ❄️ — снег, гирлянда и морозный блик.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">03.12.2026</span><span class="cl-text">В новогоднем режиме появилась ёлочка в футере 🎄 и лёгкое мерцание счётчика дней ✨.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">28.11.2026</span><span class="cl-text">Добавлена синхронизация встреч и воспоминаний. Теперь их видят все!</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">28.11.2026</span><span class="cl-text">Дата первого свидания обновлена на 28 ноября.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">27.11.2026</span><span class="cl-text">Появилась возможность добавлять фото прямо на сайт.</span></li>
+        <li class="hidden-patch" style="display: none;"><span class="cl-date">26.11.2026</span><span class="cl-text">Добавлен выбор имени, чтобы было видно, кто оставил воспоминание.</span></li>
       </ul>
+      <div class="center mt-15">
+        <button class="btn" id="showAllPatchesBtn" style="font-size:0.9rem; padding:10px 20px;">📜 Показать все обновления</button>
+      </div>
     </section>
 
     <footer>Сделано с <span class="heart">❤️</span> специально для Василисы</footer>
@@ -152,6 +168,35 @@
     <span class="modal-close" id="modalClose">×</span>
     <img id="modalImg" src="" alt="Фото">
   </div>
+
+  <script>
+    // Анти-кэш скрипт (принудительное обновление в Telegram)
+    if (window.Telegram && window.Telegram.WebApp) {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has('nocache')) {
+        url.searchParams.set('nocache', new Date().getTime());
+        window.location.replace(url.toString());
+      }
+    }
+
+    // Логика сворачивания патчей
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('showAllPatchesBtn');
+      const hiddenPatches = document.querySelectorAll('.hidden-patch');
+      
+      if (btn && hiddenPatches.length > 0) {
+        btn.addEventListener('click', () => {
+          const isHidden = hiddenPatches[0].style.display === 'none';
+          
+          hiddenPatches.forEach(patch => {
+            patch.style.display = isHidden ? 'flex' : 'none';
+          });
+          
+          btn.textContent = isHidden ? '📜 Скрыть старые обновления' : '📜 Показать все обновления';
+        });
+      }
+    });
+  </script>
 
   <script src="js/config.js"></script>
   <script src="js/firebase-config.js"></script>
